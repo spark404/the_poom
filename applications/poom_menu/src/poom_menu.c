@@ -87,6 +87,7 @@
 #include "menu_wifi_detector.h"
 #include "menu_zigbee_isolation.h"
 #include "menu_zigbee_recon.h"
+#include "poom_ble_remote.h"
 #include "poom_breakout.h"
 
 #include "freertos/FreeRTOS.h"
@@ -1235,6 +1236,18 @@ static void action_lua_(void)
     menu_lua_show();
 }
 
+/**
+ * @brief Opens the hexapod BLE remote.
+ *
+ * @return void
+ */
+static void action_ble_remote_(void)
+{
+    detach_menu_();
+    vTaskDelay(pdMS_TO_TICKS(180U));
+    app_poom_ble_remote_menu();
+}
+
 // ==============================================================
 // Menu model (mirrors the app-pack categories)
 // ==============================================================
@@ -1319,6 +1332,7 @@ static const poom_menu_item_t s_apps_maker[] = {
     {"I2C", action_i2c_scan_},
     {"LUA", action_lua_},
     {"EDGE AI", action_edge_ai_},
+    {"BLE REMOTE", action_ble_remote_},
 };
 
 static const poom_menu_item_t s_apps_settings[] = {
